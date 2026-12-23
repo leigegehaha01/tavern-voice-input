@@ -30,6 +30,8 @@
 识别结果会填入酒馆输入框，**可以先修改再发送**，也可以开启「识别后自动发送」。
 
 > 💡 推荐搭配 **[酒馆一键启动器 Tavern Launcher](https://launch.deepseektavern.com/)** 使用：启动器 v3.2.4 及以上版本已**内置本插件并默认安装**，登录像素酒馆账号后自动配置 `tavern-asr`，无需手动填写 API Key。
+>
+> 🧩 **独立使用 / 自定义 ASR 模型**：不通过酒馆一键启动器、没有像素酒馆账号也能使用本插件。打开插件 **⚙ 设置** → ASR 来源选择「**自定义 OpenAI 兼容 ASR（自行配置接口与模型）**」，填写你的接口地址 Base URL、API Key 与模型名即可使用你自己的 ASR 模型；也支持酒馆本地 Whisper 与浏览器 Web Speech，完全不需要像素酒馆默认模型。
 
 ---
 
@@ -141,7 +143,7 @@
 
 | 设置项 | 默认值 | 说明 |
 |---|---|---|
-| ASR 来源 | 酒馆专属大模型 · `tavern-asr` | 语音识别来源：酒馆专属大模型 / 酒馆本地 Whisper / OpenAI 兼容 / 浏览器 |
+| ASR 来源 | 酒馆专属大模型 · `tavern-asr` | 可切换：酒馆专属大模型 / **自定义 OpenAI 兼容 ASR** / 酒馆本地 Whisper / 浏览器 Web Speech |
 | 模型 | `tavern-asr` | 酒馆专属大模型 ASR 模型名 |
 | API Key（备用） | 空 | 代理不可用时直连 `deepseektavern.com`；已登录启动器时可留空 |
 | Whisper 模型 | `Xenova/whisper-base` | 本地 Whisper 模型大小 |
@@ -181,6 +183,9 @@
 
 **Q：点击麦克风没有声音 / 提示「没有检测到麦克风声音（音量过低）」？**  
 A：先检查浏览器与系统麦克风权限；在设置中选择正确的麦克风设备。插件会在首次检测到音量过低时自动启用「兼容录音模式」，请再试一次。桌面端需允许系统「隐私与安全性 → 麦克风」；Android 首次使用时请允许麦克风权限。
+
+**Q：我没有像素酒馆账号，也不想用酒馆一键启动器，可以自己配置 ASR 模型吗？**  
+A：可以。打开插件设置 → 「ASR 来源」选择「自定义 OpenAI 兼容 ASR（自行配置接口与模型）」→ 填写你的 Base URL（例如 `https://api.openai.com/v1`、自建 faster-whisper / FunASR / Whisper 服务地址）、API Key 和模型名，之后识别请求会直接发往你的接口，不会调用像素酒馆或酒馆专属大模型。也可以选择酒馆本地 Whisper 或浏览器语音识别。
 
 **Q：提示「酒馆专属大模型 ASR 调用失败 / 未找到 API Key」？**  
 A：请确认已使用 [酒馆一键启动器](https://launch.deepseektavern.com/) 登录像素酒馆账号，或在 [deepseektavern.com](https://deepseektavern.com/) 获取 API Key 填入设置里的「API Key（备用）」。也可以暂时切换为本地 Whisper 或浏览器识别。
@@ -226,7 +231,7 @@ tavern-voice-input/
 
 ## 🌐 English Overview
 
-**ASR Voice Input** is an open-source SillyTavern extension that turns speech into text directly in the chat input box. By default it uses the **Tavern ASR model (`tavern-asr`)** from [deepseektavern.com](https://deepseektavern.com/), with optional local Whisper, OpenAI-compatible ASR endpoints, and browser Web Speech API. It is bundled by default in **[Tavern Launcher](https://launch.deepseektavern.com/) v3.2.4+** and works seamlessly with **[Pixel Tavern](https://chat.xstavern.com/)** accounts.
+**ASR Voice Input** is an open-source SillyTavern extension that turns speech into text directly in the chat input box. You can bring **your own ASR model** (any OpenAI-compatible `/audio/transcriptions` endpoint with your own Base URL, API key and model name), or use the local Whisper server endpoint / browser Web Speech API. The **Tavern ASR model (`tavern-asr`)** from [deepseektavern.com](https://deepseektavern.com/) is just the zero-config default when using **[Tavern Launcher](https://launch.deepseektavern.com/) v3.2.4+** / **[Pixel Tavern](https://chat.xstavern.com/)**; standalone users are not required to use it.
 
 Features: one-click recording & stop, live audio meter, device selector, language selection, auto-send option, keyboard shortcut, Edge/mobile compatible recording mode, theme-aware UI. Licensed under MIT.
 
